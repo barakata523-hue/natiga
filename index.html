@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bright Smiles AI Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>🦷 Bright Smiles</h2>
+
+    <div class="menu">
+      <div class="item active">Dashboard</div>
+      <div class="item">Patients</div>
+      <div class="item">Analysis</div>
+      <div class="item">Reports</div>
+      <div class="item">Settings</div>
+    </div>
+
+    <div class="status">
+      🟢 AI Engine Online<br>
+      Accuracy: 92%
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <input type="text" id="patientName" placeholder="Patient Name...">
+      <button onclick="generatePDF()">Export PDF</button>
+    </div>
+
+    <!-- UPLOAD AREA -->
+    <div class="card">
+
+      <h3>Upload Patient Image</h3>
+
+      <div class="upload-box">
+
+        <div id="placeholder" class="placeholder">
+          📸
+          <p>Upload Patient Image</p>
+        </div>
+
+        <label class="upload-btn">
+          Choose Image
+          <input type="file" id="upload" accept="image/*">
+        </label>
+
+      </div>
+
+      <div class="warning">
+        ⚠️ Take frontal photo • good lighting • visible teeth • neutral background
+      </div>
+
+    </div>
+
+    <!-- ANALYSIS -->
+    <div class="grid">
+
+      <div class="card large">
+        <h3>AI Workspace</h3>
+
+        <div class="canvas-box">
+          <canvas id="beforeCanvas"></canvas>
+          <canvas id="afterCanvas"></canvas>
+        </div>
+
+        <input type="range" id="slider" min="0" max="100" value="50">
+      </div>
+
+      <div class="card">
+        <h3>Result</h3>
+        <div id="result">Upload image to start</div>
+      </div>
+
+      <div class="card">
+        <h3>AI Insights</h3>
+        <div id="insight">Waiting...</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
